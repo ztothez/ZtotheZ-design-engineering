@@ -185,6 +185,16 @@ The release archive is checked against an explicit distribution allowlist and in
 | `aggregate_design_quality_gates` | Combine required journey-profile reports into a release decision. |
 | `list_portfolio_projects` | List explicitly enabled local benchmark IDs and effective capabilities without source roots. |
 | `get_portfolio_benchmark_report` | Read a completed local benchmark summary without starting commands. |
+| `get_design_engineering_model` | Return the shadow design-engineering model as a summary, validation report, or full model. Non-authoritative until qualification. |
+| `get_compiled_authority` | Return the compiled authority summary or validation report binding admitted knowledge, retrieval scope, shadow model, and rule registry. |
+| `evaluate_knowledge_quality` | Run the knowledge-quality benchmark for source quality, retrieval, rule provenance, conflict precedence, supersession, and shadow-model parity. |
+| `qualify_source_removal` | Run source-removal qualification for admitted public knowledge, query coverage, explicit gaps, and rollback-boundary evidence. |
+| `reconcile_design_plan` | Reconcile a validated brief and compiled plan with root-owned decision rules, returning staged readiness, obligations, floors, and limitations. |
+| `retrieve_design_decision_rules` | Retrieve only the root-owned decision rules selected by a validated brief, with confidence, proof methods, and explicit no-match limitations. |
+| `export_design_handoff` | Create a deterministic, checksummed handoff with the brief reference, plan status, selected rules, open risks, and next actions. |
+| `evaluate_shadow_cutover` | Compare V6 shadow results against retained V4 reports and a holdout to qualify parity without activating V6 authority. |
+| `search_decision_rules` | Rank the shadow decision library by query and task, platform, or product scope. Relevance is not qualification evidence. |
+| `evaluate_decision` | Evaluate supplied signals against shadow decision rules. It does not verify a product or authorize cutover. |
 
 Knowledge tools enforce category boundaries, Markdown-only reads, file-size limits, and path-traversal protection. `SKILL.md` remains authoritative when supporting documents conflict.
 
@@ -430,7 +440,7 @@ The active GitHub workflow also validates clean-room isolation, both benchmark c
 
 **V5**: Established migration pathway and authority model. Version 2.0.5 removes obsolete named reference markers from public tests and ignore rules, replaces them with explicit approved-path checks, and retains distribution-wide independence scanning.
 
-**V6 (Current—3.0.0)**: Complete governance and authority restructure with formal qualification:
+**V6 (Current, 3.1.1)**: Complete governance and authority restructure with formal qualification (3.0.0), extended by the V7 structured decision library (3.1.0) and a pilot-qualification fix (3.1.1):
 - Knowledge admission manifest with SHA-256 digests
 - Public-knowledge boundary and inventory with full retrieval-scope tracking
 - Compiled authority model with deterministic derivation
