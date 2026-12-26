@@ -1,6 +1,6 @@
 # ZtotheZ Design Engineering
 
-[![Quality](https://img.shields.io/badge/quality-v3.1.1-blue)](#) [![npm](https://img.shields.io/npm/v/@ztothez/design-engineering)](#) [![GitHub](https://github.com/ztothez/ztothez-design-engineering)](#)
+[![Quality](https://img.shields.io/badge/quality-v3.1.2-blue)](#) [![npm](https://img.shields.io/npm/v/@ztothez/design-engineering)](#) [![GitHub](https://github.com/ztothez/ztothez-design-engineering)](#)
 
 ZtotheZ Design Engineering is a local-first MCP server and deterministic quality gate for building production UI and UX systems. It combines governance, product semantics, software architecture, usability evaluation, browser verification, and evidence-backed acceptance criteria.
 
@@ -9,6 +9,8 @@ This project focuses on design engineering instead of style recommendation. It c
 **Version 3.1.0 delivers the V7 Structured Decision Library**: 18 typed `ZTDE-LIB-*` decision rules with per-rule SHA-256 provenance, ranked retrieval (`search_decision_rules`), deterministic scoped evaluation (`evaluate_decision`), product-fidelity verification (`verify-product-fidelity`), and full pilot & private-holdout qualification.
 
 **Version 3.1.1 fixes V4 pilot qualification** by accepting the optional `decisionSignals` emitted in runtime reports and documenting the delivery-pilot CLI commands required by the qualification gate.
+
+**Version 3.1.2 fixes strict-CSP runtime verification, audit false positives, and dependency advisories**: restores text-resize styles via CSSOM (no `setAttribute("style", ...)` CSP failures), separates verifier-induced CSP console errors, excludes Fetch API `credentials` modes from `ZTDE-SEC-001`, ignores `dist-*` artifacts, skips non-UI `scripts/` in `ZTDE-STATE-001`, documents `verify_ui_runtime` journey checkpoints with a minimal example, and upgrades `@modelcontextprotocol/sdk` (`^1.32.0`) and transitive dependencies (**250/250** tests passing).
 
 ## Current Capabilities
 
@@ -58,6 +60,14 @@ This project focuses on design engineering instead of style recommendation. It c
 - Versioned retrieval scope containing only explicitly approved distributable files (excludes local research and legacy archives)
 - MCP search tool with category filtering and deterministic result ordering
 
+## What's New in V3.1.2
+
+- **Strict-CSP Text-Resize Fix**: `checkReflowAndTextResize` now restores inline `font-size` via CSSOM (`setProperty` / `removeProperty` inside `try/finally`) instead of `setAttribute("style", ...)`, eliminating cascading doubled font sizes and oversized screenshots on `style-src 'self'` sites.
+- **Verifier CSP Noise Separation**: Verifier-induced empty-style CSP console messages (`sha256-47DEQpj8...`) are separated from target-site `ZTDE-RUNTIME-002` errors.
+- **Audit Signal-to-Noise Fixes**: `ZTDE-SEC-001` excludes standard Fetch API `credentials` values (`omit`, `same-origin`, `include`); the scanner ignores `dist-offline/` and `dist-*` build directories; `ZTDE-STATE-001` skips non-UI `scripts/`, `cli/`, and `bin/` files.
+- **Journey Schema Documentation**: `verify_ui_runtime` now documents checkpoint rules and includes a minimal valid journey JSON example directly in the MCP tool schema.
+- **Security Dependency Upgrades**: Bumped `@modelcontextprotocol/sdk` to `^1.32.0`, benchmark `next` to `^16.5.2`, and patched vulnerable transitives (`cross-spawn`, `proxy-addr`, `qs`, `body-parser`, `hono`, `fast-uri`, `sharp`), with **250/250** tests passing.
+
 ## What's New in V3.1.1
 
 - **V4 Pilot Qualification Fix**: Runtime-report validation now accepts optional `decisionSignals` emitted by `verify-ui`, allowing `zz-design qualify-pilots` and `zz-design evaluate-v4` to consume those reports.
@@ -95,11 +105,11 @@ This project focuses on design engineering instead of style recommendation. It c
 Install the verified public release:
 
 ```bash
-npm install -g @ztothez/design-engineering@3.1.1
+npm install -g @ztothez/design-engineering@3.1.2
 zz-design --version
 ```
 
-The matching package archive, checksums, offline manifest, and retrieval index are attached to the v3.1.1 GitHub Release.
+The matching package archive, checksums, offline manifest, and retrieval index are attached to the v3.1.2 GitHub Release.
 
 Build and test from source:
 
@@ -118,7 +128,7 @@ Build, install, and verify the distributable package:
 npm run package:smoke
 npm run release:pack
 npm run release:check
-npm install -g ./.ztothez-design-release/ztothez-design-engineering-3.1.1.tgz
+npm install -g ./.ztothez-design-release/ztothez-design-engineering-3.1.2.tgz
 zz-design --version
 ```
 
@@ -440,7 +450,7 @@ The active GitHub workflow also validates clean-room isolation, both benchmark c
 
 **V5**: Established migration pathway and authority model. Version 2.0.5 removes obsolete named reference markers from public tests and ignore rules, replaces them with explicit approved-path checks, and retains distribution-wide independence scanning.
 
-**V6 (Current, 3.1.1)**: Complete governance and authority restructure with formal qualification (3.0.0), extended by the V7 structured decision library (3.1.0) and a pilot-qualification fix (3.1.1):
+**V6 (Current, 3.1.2)**: Complete governance and authority restructure with formal qualification (3.0.0), extended by the V7 structured decision library (3.1.0), pilot-qualification fix (3.1.1), and strict-CSP/audit/security patch (3.1.2):
 - Knowledge admission manifest with SHA-256 digests
 - Public-knowledge boundary and inventory with full retrieval-scope tracking
 - Compiled authority model with deterministic derivation

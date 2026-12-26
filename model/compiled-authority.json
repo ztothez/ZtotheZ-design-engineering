@@ -8,9 +8,9 @@
   "compilerVersion": "1.0.0",
   "cutoverStatus": "not-authoritative-until-v5-item-8",
   "integrity": {
-    "admissionSha256": "d78873a798d10c388abca326660c8e25957090685e4b59dbc8a95d3bfcc7f384",
+    "admissionSha256": "686a075f3b8feb2e36e2173d32c07ad0ef2f89599ce817cd92d9e3c7263b5e6d",
     "modelSha256": "051cd3c12a54b409998a0ab1ad0336e64468c24776a0c0e345df66f8bc1650f0",
-    "payloadSha256": "6d83060801d2304bceb2f9df9bd4d5604e72e1c0065433aa610ea4ef52e23d4c",
+    "payloadSha256": "24d2513091c7c7652382a10cb6d9a9401afd73c255029ee8d4ec911455f167c7",
     "retrievalScopeSha256": "0fc9c7bc9b31f76744c9c4461d22cc6b8d8309f10ef6c6a10ae01f1d129d1c9d",
     "ruleRegistrySha256": "76984ede7d0e52d079b1b9419984ce670483c14448e0e06e84e49bb7c94a9648"
   },
@@ -1271,7 +1271,7 @@
         "package": "approved",
         "path": "knowledge-base/dependencies.yaml",
         "retrieval": "excluded",
-        "sha256": "35387724fba7bec2fb34f6e5bad7b8404eae7f6d49577e3f0eecbe2f5782d71b",
+        "sha256": "c30e77670d55f5a9d39de237b8d62afd3425473b1edf8c100cbcd607d71eea74",
         "sourceRecord": "ztothez-maintained"
       },
       {

@@ -6,8 +6,8 @@ policy:
 dependencies:
   - name: "@modelcontextprotocol/sdk"
     scope: runtime
-    versionRange: "^1.30.0"
-    resolvedVersion: "1.30.0"
+    versionRange: "^1.32.0"
+    resolvedVersion: "1.32.3"
     license: MIT
     role: replaceable-infrastructure
     boundary: MCP server registration, transports, and protocol client tests.

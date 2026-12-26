@@ -165,7 +165,9 @@ export async function auditRepository(
       }
 
       if (entry.isDirectory()) {
-        if (!policy.ignoredDirectories.includes(entry.name)) {
+        const isDistArtifact =
+          policy.ignoredDirectories.includes("dist") && /^dist(?:[-_].+)?$/i.test(entry.name);
+        if (!policy.ignoredDirectories.includes(entry.name) && !isDistArtifact) {
           await scanDirectory(absolutePath);
         }
         continue;

@@ -31,16 +31,26 @@ function literalValue(node: ts.Expression | undefined): string | undefined {
   return undefined;
 }
 
+const fetchCredentialsModes = new Set(["omit", "same-origin", "include"]);
+
+function isSafeFetchCredentialsOption(name: string, value: string): boolean {
+  return name === "credentials" && fetchCredentialsModes.has(value.trim());
+}
+
 function sensitiveAssignment(node: ts.Node): { name: string; value: string; location: ts.Node } | undefined {
   if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
     const name = normalizedName(node.name);
     const value = literalValue(node.initializer);
-    if (name && sensitiveNames.has(name) && value?.trim()) return { name, value, location: node.name };
+    if (name && sensitiveNames.has(name) && value?.trim() && !isSafeFetchCredentialsOption(name, value)) {
+      return { name, value, location: node.name };
+    }
   }
   if (ts.isPropertyAssignment(node)) {
     const name = normalizedName(node.name);
     const value = literalValue(node.initializer);
-    if (name && sensitiveNames.has(name) && value?.trim()) return { name, value, location: node.name };
+    if (name && sensitiveNames.has(name) && value?.trim() && !isSafeFetchCredentialsOption(name, value)) {
+      return { name, value, location: node.name };
+    }
   }
   if (
     ts.isBinaryExpression(node) &&
@@ -49,7 +59,9 @@ function sensitiveAssignment(node: ts.Node): { name: string; value: string; loca
     const target = ts.isPropertyAccessExpression(node.left) ? node.left.name : node.left;
     const name = normalizedName(target);
     const value = literalValue(node.right);
-    if (name && sensitiveNames.has(name) && value?.trim()) return { name, value, location: target };
+    if (name && sensitiveNames.has(name) && value?.trim() && !isSafeFetchCredentialsOption(name, value)) {
+      return { name, value, location: target };
+    }
   }
   return undefined;
 }

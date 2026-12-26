@@ -409,15 +409,20 @@ export async function checkReflowAndTextResize(
         (node) => node.nodeType === Node.TEXT_NODE && Boolean(node.textContent?.trim()),
       );
     });
-    const originals = candidates.map((element) => ({
-      element: element as HTMLElement,
-      style: element.getAttribute("style"),
-      fontSize: Number.parseFloat(getComputedStyle(element).fontSize),
-    }));
-    for (const entry of originals) {
-      entry.element.style.fontSize = `${entry.fontSize * 2}px`;
-    }
-    await settle();
+    const originals = candidates.map((element) => {
+      const htmlElement = element as HTMLElement;
+      return {
+        element: htmlElement,
+        inlineFontSize: htmlElement.style.getPropertyValue("font-size"),
+        inlineFontSizePriority: htmlElement.style.getPropertyPriority("font-size"),
+        fontSize: Number.parseFloat(getComputedStyle(element).fontSize),
+      };
+    });
+    try {
+      for (const entry of originals) {
+        entry.element.style.setProperty("font-size", `${entry.fontSize * 2}px`);
+      }
+      await settle();
 
     const clipped = candidates
       .filter((element) => {
@@ -498,11 +503,20 @@ export async function checkReflowAndTextResize(
       });
     }
 
-    for (const entry of originals) {
-      if (entry.style === null) entry.element.removeAttribute("style");
-      else entry.element.setAttribute("style", entry.style);
+    } finally {
+      for (const entry of originals) {
+        if (entry.inlineFontSize) {
+          entry.element.style.setProperty(
+            "font-size",
+            entry.inlineFontSize,
+            entry.inlineFontSizePriority,
+          );
+        } else {
+          entry.element.style.removeProperty("font-size");
+        }
+      }
+      await settle();
     }
-    await settle();
     return results.slice(0, 30);
   });
 

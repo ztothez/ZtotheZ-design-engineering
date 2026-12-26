@@ -4,11 +4,12 @@ import { isTestOrStory, lineNumberForOffset } from "./helpers.js";
 const networkPattern = /\b(?:fetch|axios\.(?:get|post|put|patch|delete))\s*\(/;
 const loadingPattern = /\b(?:isLoading|loading|pending|running|busy|status)\b/i;
 const errorPattern = /\b(?:catch|error|failed|failure)\b/i;
+const nonUiScriptPattern = /(?:^|\/)(?:scripts|cli|bin)(?:\/|$)/i;
 
 export const networkStateRule: AuditRule = {
   id: "ZTDE-STATE-001",
   evaluate(file) {
-    if (isTestOrStory(file.relativePath)) {
+    if (isTestOrStory(file.relativePath) || nonUiScriptPattern.test(file.relativePath)) {
       return [];
     }
 

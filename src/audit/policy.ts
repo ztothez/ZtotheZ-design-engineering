@@ -18,6 +18,8 @@ export const DEFAULT_AUDIT_POLICY: AuditPolicy = {
     "build",
     "coverage",
     "dist",
+    "dist-offline",
+    "dist-test",
     "archive",
     "archives",
     "backups",

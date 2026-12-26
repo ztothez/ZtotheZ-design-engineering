@@ -250,8 +250,27 @@ function attachDiagnostics(
       return;
     }
     const locationUrl = message.location().url;
+    const messageText = message.text();
+    const isVerifierInjectedCspNoise =
+      /content security policy/i.test(messageText) &&
+      (/sha256-47DEQpj8HBSa\+\/TImW\+5JCeuQeRkm5NMpJWZG3hSuFU=/i.test(messageText) ||
+        (!locationUrl && /refused to apply inline style/i.test(messageText)));
+    if (isVerifierInjectedCspNoise) {
+      addFinding(
+        findings,
+        "ZTDE-RUNTIME-002-VERIFIER-CSP",
+        "info",
+        `Separated verifier-induced CSP console ${message.type()}: ${messageText}`,
+        [
+          `Source: ${locationUrl || "unknown"}:${message.location().lineNumber ?? 0}.`,
+          "Attributed to verifier instrumentation rather than a target-site runtime error.",
+        ],
+        context,
+      );
+      return;
+    }
     const networkConsoleMessage = /failed to load resource|server responded with a status/i.test(
-      message.text(),
+      messageText,
     );
     if (
       networkConsoleMessage &&
@@ -264,8 +283,8 @@ function attachDiagnostics(
       findings,
       "ZTDE-RUNTIME-002",
       message.type() === "error" ? "error" : "warning",
-      `Browser console ${message.type()}: ${message.text()}`,
-      [`Source: ${message.location().url || "unknown"}:${message.location().lineNumber ?? 0}.`],
+      `Browser console ${message.type()}: ${messageText}`,
+      [`Source: ${locationUrl || "unknown"}:${message.location().lineNumber ?? 0}.`],
       context,
     );
   });

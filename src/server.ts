@@ -1892,7 +1892,13 @@ server.registerTool(
       reportName: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/i).optional(),
       viewports: z.array(runtimeViewportSchema).min(1).max(8).optional(),
       colorSchemes: z.array(z.enum(["light", "dark"])).min(1).max(2).optional(),
-      journeys: z.array(runtimeJourneySchema).max(10).optional(),
+      journeys: z
+        .array(runtimeJourneySchema)
+        .max(10)
+        .optional()
+        .describe(
+          'Declarative UI journeys. Every "checkpoint" step must immediately follow an observable expectation (expectVisible, expectText, expectValue, expectAttribute, expectJson, expectDownload, expectResponse). With interaction.phases: ["primary"], include "start" and "success" checkpoints; with "recovery", include "failure" and "preserved-state". Minimal example: [{"name":"primary-flow","interaction":{"task":"submit-form","phases":["primary"]},"steps":[{"action":"expectVisible","selector":"main"},{"action":"checkpoint","checkpoint":"start"},{"action":"click","selector":"button[type=submit]"},{"action":"expectVisible","selector":"[role=status]"},{"action":"checkpoint","checkpoint":"success"}]}].',
+        ),
       expectedNetwork: z.array(runtimeExpectedNetworkSchema).max(20).optional(),
       settleMs: z.number().int().min(0).max(30_000).optional(),
       dynamicSelectors: z.array(z.string().min(1).max(1_024)).max(20).optional(),

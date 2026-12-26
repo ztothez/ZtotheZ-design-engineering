@@ -1,6 +1,6 @@
 {
   "name": "@ztothez/design-engineering",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "ZtotheZ Design Engineering System: MCP-backed product design architecture, knowledge, verification, and quality gates.",
   "main": "dist/src/server.js",
   "types": "dist/src/server.d.ts",
@@ -135,7 +135,7 @@
   "license": "GPL-3.0",
   "type": "module",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "playwright-core": "^1.62.1",
     "typescript": "^5.9.3",
     "yaml": "^2.9.0",
@@ -144,5 +144,13 @@
   "devDependencies": {
     "@types/node": "^26.3.0",
     "tsx": "^4.23.12"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.1",
+    "proxy-addr": "^2.0.8",
+    "qs": "^6.16.1",
+    "body-parser": "^2.4.0",
+    "hono": "^4.13.23",
+    "fast-uri": "^3.1.7"
   }
 }
